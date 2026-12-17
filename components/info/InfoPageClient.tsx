@@ -269,7 +269,7 @@ export function InfoPageClient({ pageSlug }: { pageSlug: string }) {
     collections,
     experiments,
     signInWithGoogle,
-    deleteEntireAccountAndData,
+    deleteUserAccount,
     updateCollection,
   } = useAuthLibrary();
 
@@ -332,8 +332,8 @@ export function InfoPageClient({ pageSlug }: { pageSlug: string }) {
 
   const handlePermanentAccountDeletion = async () => {
     setAccountDeletionStatus('Deleting Firestore documents and account...');
-    const res = await deleteEntireAccountAndData();
-    if (res.success) {
+    const res = await deleteUserAccount();
+    if (res.ok) {
       handlePurgeLocalBrowserStorage();
       setAccountDeletionStatus(
         'Your account and all associated Firestore documents have been permanently deleted.'
@@ -346,7 +346,7 @@ export function InfoPageClient({ pageSlug }: { pageSlug: string }) {
       });
     } else {
       setAccountDeletionStatus(
-        res.error ||
+        res.message ||
           'Account deletion requires recent authentication. Please sign out and sign in again to verify identity before deleting.'
       );
     }
@@ -566,6 +566,8 @@ export function InfoPageClient({ pageSlug }: { pageSlug: string }) {
                             type="button"
                             onClick={() =>
                               void updateCollection(col.id, {
+                                name: col.name,
+                                description: col.description,
                                 visibility:
                                   col.visibility === 'public'
                                     ? 'private'

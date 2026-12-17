@@ -446,7 +446,7 @@ export function AppHeader({
             <Link
               href="/technologies"
               className={`py-2 whitespace-nowrap shrink-0 transition-colors hover:text-[var(--ds-foreground)] ${
-                pathname.startsWith('/technologies')
+                pathname?.startsWith('/technologies')
                   ? 'text-[var(--ds-foreground)] underline decoration-[var(--ds-accent)] decoration-2 underline-offset-8'
                   : ''
               }`}

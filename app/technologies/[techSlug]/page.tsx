@@ -287,7 +287,7 @@ export default async function TechnologyDetailPage({
                       items={[
                         `WCAG ${res.accessibilitySpec.wcagComplianceLevel}`,
                         res.audienceLevel,
-                        `${res.parameterSchema.length} Live Parameters`,
+                        `${res.interactiveParameters?.length ?? 0} Live Parameters`,
                       ]}
                     />
                   </Link>

@@ -62,9 +62,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const resourceRoutes: MetadataRoute.Sitemap = FOUNDATION_RESOURCES.map(
     (res) => ({
       url: buildCanonicalUrl(`/resources/${res.slug}`),
-      lastModified: res.lastVerifiedDate
-        ? new Date(res.lastVerifiedDate)
-        : now,
+      lastModified: res.updatedAtIso ? new Date(res.updatedAtIso) : now,
       changeFrequency: 'weekly',
       priority: 0.9,
     })

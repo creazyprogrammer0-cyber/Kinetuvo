@@ -155,7 +155,7 @@ export function AppFooter() {
         {/* Bottom Legal, Privacy & Attribution Bar */}
         <div className="pt-6 border-t border-[var(--ds-border)] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
           <div>
-            © {new Date().getFullYear()} {BRAND_CONFIG.productName}. Configurable Brand
+            © 2026 {BRAND_CONFIG.productName}. Configurable Brand
             Architecture · Verifiable Open Attribution.
           </div>
           <div className="flex flex-wrap items-center gap-4">

@@ -59,16 +59,14 @@ export default function RootLayout({
 
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
-        />
-      </head>
       <body
         className="font-sans antialiased bg-[var(--ds-background)] text-[var(--ds-foreground)] selection:bg-[var(--ds-primary)] selection:text-white"
         suppressHydrationWarning
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
+        />
         {/* WCAG 2.2 AA Skip Navigation Link (2.4.1 Bypass Blocks) */}
         <a
           href="#main-content"

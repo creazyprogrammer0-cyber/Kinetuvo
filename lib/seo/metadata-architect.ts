@@ -372,8 +372,9 @@ export function buildResourceSeoMetadata(resourceSlug: string): Metadata {
       title: seoTitle,
       description: seoDescription,
       siteName: BRAND_CONFIG.productName,
-      publishedTime: resource.lastVerifiedDate,
-      authors: [resource.sourceAttribution.creatorOrMaintainer],
+      publishedTime: resource.createdAtIso || resource.updatedAtIso,
+      modifiedTime: resource.updatedAtIso,
+      authors: [resource.sourceAttribution.authorOrOrganization],
       tags: resource.tags,
     },
     twitter: {
@@ -545,8 +546,8 @@ export function buildResourceTechArticleJsonLd(
     description: resource.summary,
     url: canonicalUrl,
     mainEntityOfPage: canonicalUrl,
-    datePublished: resource.lastVerifiedDate,
-    dateModified: resource.lastVerifiedDate,
+    datePublished: resource.createdAtIso || resource.updatedAtIso,
+    dateModified: resource.updatedAtIso,
     educationalLevel: resource.audienceLevel,
     learningResourceType: 'Interactive Design Specification & Code Specimen',
     proficiencyLevel: resource.audienceLevel,
@@ -554,8 +555,8 @@ export function buildResourceTechArticleJsonLd(
     about: category ? category.name : resource.classification,
     author: {
       '@type': 'Organization',
-      name: resource.sourceAttribution.creatorOrMaintainer,
-      url: resource.sourceAttribution.officialDocsUrl,
+      name: resource.sourceAttribution.authorOrOrganization,
+      url: resource.sourceAttribution.officialUrl,
     },
     publisher: {
       '@type': 'Organization',
